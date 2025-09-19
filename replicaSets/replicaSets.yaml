@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: app-replicaset
+  labels:
+    name: myapp
+spec:
+  template:
+    metadata:
+      labels:
+        name: myapp
+    spec:
+      containers:
+      - name: myapp-container
+        image: nginx
+  replicas: 3
+  selector:
+    matchLabels:
+      name: myapp
